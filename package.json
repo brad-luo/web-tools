@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^2.0.7",
@@ -14,7 +14,7 @@
     "@ai-sdk/openai": "^2.0.21",
     "@ai-sdk/react": "^2.0.24",
     "@neondatabase/serverless": "^1.0.1",
-    "@next/third-parties": "^15.5.2",
+    "@next/third-parties": "^16.5.3",
     "@radix-ui/react-avatar": "^1.1.10",
     "@radix-ui/react-dropdown-menu": "^2.1.16",
     "@radix-ui/react-label": "^2.1.7",
@@ -23,38 +23,35 @@
     "@radix-ui/react-slot": "^1.2.3",
     "@radix-ui/react-tabs": "^1.1.13",
     "@types/react-syntax-highlighter": "^15.5.13",
-    "@uiw/react-json-view": "^2.0.0-alpha.36",
+    "@uiw/react-json-view": "^2.0.0-alpha.46",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
     "ai": "^5.0.24",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "ical.js": "^2.2.1",
-    "lucide-react": "^0.294.0",
-    "next": "14.2.35",
-    "next-auth": "^4.24.7",
-    "react": "^18",
-    "react-dom": "^18",
+    "lucide-react": "^0.562.0",
+    "next": "^16.5.3",
+    "next-auth": "^4.24.15",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-hot-toast": "^2.6.0",
     "react-icons": "^5.5.0",
     "react-markdown": "^10.1.0",
-    "react-syntax-highlighter": "^15.6.3",
+    "react-syntax-highlighter": "^16.1.2",
     "remark-gfm": "^4.0.1",
     "tailwind-merge": "^3.3.1",
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.0.1",
-    "eslint": "^8",
-    "eslint-config-next": "14.0.4",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
     "postcss": "^8",
     "tailwindcss": "^3.3.0",
     "typescript": "^5"
-  },
-  "eslintConfig": {
-    "extends": "next/core-web-vitals"
   }
 }
