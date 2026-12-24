@@ -1,0 +1,51 @@
+[
+  {
+    "id": "web-tools",
+    "name": "Web Tools (this website)",
+    "period": "",
+    "stack": ["Next.js", "TypeScript", "NextAuth", "Postgres"],
+    "link": { "label": "View the code", "url": "https://github.com/brad-luo/web-tools" },
+    "problem": "I wanted one place for developer tools, with sign-in where a tool costs money.",
+    "design": "I built it with Next.js and TypeScript, with GitHub and Google sign-in and a Postgres database. The AI chat runs on the server, so API keys never reach the browser. The server accepts only listed models.",
+    "tradeoff": "Most tools work without sign-in. AI chat needs it and has a limit of 10 messages a day. I chose a simple daily count to control the cost.",
+    "result": "It is live at bradluo.com."
+  },
+  {
+    "id": "comic-creator",
+    "name": "Comic Creator",
+    "period": "",
+    "stack": ["React", "Vite", "Gemini", "Google Cloud Storage"],
+    "link": { "label": "Open the app", "url": "https://brad-comic-creator.vercel.app" },
+    "problem": "A user writes one idea and gets a full comic with the same characters in each panel.",
+    "design": "The model writes the script first. Then it draws one panel at a time and uses the first panel as a style reference. The server builds every prompt and checks the input of each generation request.",
+    "tradeoff": "Drawing one panel at a time is slower, but it keeps the style close. Daily limits per visitor and in total protect the cost. The counts are stored in a Cloud Storage file, not a database.",
+    "result": "This is a finished side project. New generation is turned off."
+  },
+  {
+    "id": "ops-platform",
+    "name": "Ops Platform",
+    "period": "Globalegrow, 2018 to 2019",
+    "stack": ["Django", "Vue.js", "OrientDB", "Celery"],
+    "problem": "Engineers used four or more tools to manage servers, networks and releases.",
+    "design": "I led one platform with Django, Vue.js and the OrientDB graph database. One API layer sits in front of Jenkins, Ansible, SaltStack and Jumpserver.",
+    "result": "About 200 engineers used it. Setup time fell from about 2 days to under 30 minutes."
+  },
+  {
+    "id": "app-detection",
+    "name": "App Detection System",
+    "period": "Guangdong Achieve, 2016 to 2018",
+    "stack": ["Django", "Celery", "Nginx", "Docker"],
+    "problem": "Apps from about 500 app stores needed virus and integrity checks.",
+    "design": "I built the backend with Django, Celery task queues, Nginx and Docker. It crawled the stores, scanned the files and showed results on a dashboard.",
+    "result": "It processed about 20,000 apps a day and cut manual review work by about 80%."
+  },
+  {
+    "id": "prostate-segmentation",
+    "name": "Prostate cancer segmentation",
+    "period": "Monash University, 2022 to 2023",
+    "stack": ["PyTorch", "3D-UNet", "Python"],
+    "problem": "Find cancer regions in 3D MRI scans automatically.",
+    "design": "I changed a 3D-UNet, a common model for medical images, and trained it on the PI-CAI 2022 dataset.",
+    "result": "Overall score 0.732 (AUC 0.833, AP 0.631)."
+  }
+]

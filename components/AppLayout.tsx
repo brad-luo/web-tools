@@ -16,6 +16,7 @@ const pageTitles: Record<string, string> = {
   '/tools/markdown-editor': 'Markdown Editor',
   '/tools/calendar-dashboard': 'Calendar Dashboard',
   '/tools/ai-chat': 'AI Chat',
+  '/projects': 'Project Stories',
   '/account': 'Account Settings',
   '/login': 'Login',
 }

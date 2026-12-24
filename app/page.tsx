@@ -1,10 +1,11 @@
+import Link from 'next/link'
 import { getConfig } from './lib/config'
 import { ToolsGrid } from '@/components/ToolsGrid'
 import { GamesGrid } from '@/components/GamesGrid'
 import { ProjectsGrid } from '@/components/ProjectsGrid'
 import { ResumeHero } from '@/components/ResumeHero'
 import { Badge } from '@/components/ui/badge'
-import type { ToolsConfig, GamesConfig, HomeConfig } from '../types'
+import type { ToolsConfig, GamesConfig, HomeConfig, ProjectConfig } from '../types'
 
 // Get tools configuration
 async function getToolsConfig() {
@@ -40,6 +41,11 @@ async function getGamesConfig() {
   }
 }
 
+// Project cards whose sites are offline. They stay in the database but are not shown.
+const OFFLINE_HOSTS = ['n8n.bradluo.com', 'jenkins.bradluo.com', 'monitoring.bradluo.com', 'k8s-dashboard.bradluo.com']
+
+const isOnline = (project: ProjectConfig) => !OFFLINE_HOSTS.some((host) => project.url.includes(`//${host}`))
+
 // Get projects from database via API
 async function getProjectsConfig() {
   try {
@@ -52,7 +58,7 @@ async function getProjectsConfig() {
     }
 
     const data = await response.json()
-    return data.success ? data.data.projects : []
+    return data.success ? (data.data.projects as ProjectConfig[]).filter(isOnline) : []
   } catch (error) {
     console.error('Failed to load projects from database:', error)
     return []
@@ -110,17 +116,20 @@ export default async function Home() {
       </section>
 
       {/* Projects Section */}
-      {projects.length > 0 && (
-        <section className="mb-16">
-          <div className="flex items-center mb-8">
-            <h2 className="text-2xl font-bold">Projects</h2>
-            <Badge variant="outline" className="ml-4 bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800">
+      <section className="mb-16">
+        <div className="flex flex-wrap items-center gap-4 mb-8">
+          <h2 className="text-2xl font-bold">Projects</h2>
+          {projects.length > 0 && (
+            <Badge variant="outline" className="bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800">
               {projects.length} projects
             </Badge>
-          </div>
-          <ProjectsGrid projects={projects} />
-        </section>
-      )}
+          )}
+          <Link href="/projects" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
+            Read the project stories →
+          </Link>
+        </div>
+        {projects.length > 0 && <ProjectsGrid projects={projects} />}
+      </section>
 
       {/* Games Section */}
       {games.length > 0 && (
