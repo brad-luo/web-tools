@@ -80,7 +80,7 @@
     {
       "id": "ai-chat",
       "name": "AI Chat",
-      "description": "Chat with AI models including GPT-4 and Claude with streaming responses",
+      "description": "Chat with AI models including GPT, Claude and Gemini with streaming responses",
       "icon": "MessageCircle",
       "href": "/tools/ai-chat",
       "color": "bg-blue-500",

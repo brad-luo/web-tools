@@ -6,7 +6,7 @@ The AI Chat tool provides a modern chat interface for interacting with multiple 
 
 ## Features
 
-- **Multiple AI Models**: Support for GPT-4o, GPT-4 Turbo, GPT-4o Mini, Claude 3.5 Sonnet, and Claude 3 Haiku
+- **Multiple AI Models**: Support for Gemini 2.5 Flash, Claude Sonnet 5.6, Claude Haiku 5.5 and GPT-6 Luna (set in `config/ai-chat.json`)
 - **Real-time Streaming**: Messages are streamed in real-time for faster user experience
 - **System Prompts**: Predefined prompts for different use cases (developer, writer, analyst, teacher) plus custom prompts
 - **Markdown Support**: Full markdown rendering with syntax highlighting for code blocks
@@ -65,7 +65,7 @@ Models and settings are configured in `config/ai-chat.json`:
 
 1. **Access the Tool**: Navigate to `/tools/ai-chat`
 2. **Configure Settings**: Click the Settings button to:
-   - Select AI model (GPT-4o Mini, GPT-4o, GPT-4 Turbo, Claude 3.5 Sonnet, Claude 3 Haiku)
+   - Select AI model (Gemini 2.5 Flash, Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6 Luna)
    - Choose system prompt (Default, Developer, Writer, Analyst, Teacher, or Custom)
    - Set custom system prompt if needed
 3. **Start Chatting**: Type messages in the input field and press Send

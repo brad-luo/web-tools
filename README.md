@@ -4,7 +4,7 @@ A modern, extensible collection of web development tools built with Next.js 14. 
 
 ## 🚀 Live Demo
 
-[Deploy your own instance on Vercel](https://vercel.com)
+[bradluo.com](https://bradluo.com)
 
 ## 🔐 Authentication
 
@@ -97,7 +97,7 @@ This application uses **NextAuth.js** with OAuth providers for secure authentica
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/web-tools.git
+   git clone https://github.com/brad-luo/web-tools.git
    cd web-tools
    ```
 

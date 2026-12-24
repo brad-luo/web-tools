@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getSession } from '../../../lib/auth'
+import { getSession, isOwner } from '../../../lib/auth'
 import { ProjectModel } from '../../../lib/models/project'
 import type { ProjectConfig } from '../../../../types'
 
@@ -60,6 +60,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { success: false, error: 'Authentication required' },
         { status: 401 }
+      )
+    }
+    if (!isOwner(session.user.email)) {
+      return NextResponse.json(
+        { success: false, error: 'Not allowed' },
+        { status: 403 }
       )
     }
 
