@@ -4,10 +4,10 @@ import type { ToolsConfig } from '../../../../../types'
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const toolId = params.id
+    const { id: toolId } = await params
 
     // First, get the tool definition from tools config
     const defaultToolsConfig: ToolsConfig = {

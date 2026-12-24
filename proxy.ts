@@ -2,7 +2,7 @@ import { withAuth } from "next-auth/middleware";
 import { NextResponse } from "next/server";
 
 export default withAuth(
-  function middleware(req) {
+  function proxy(req) {
     const { nextUrl, nextauth } = req;
     const isLoggedIn = !!nextauth.token;
 
@@ -33,7 +33,7 @@ export default withAuth(
   }
 );
 
-// Define which routes to run the middleware on (only for login redirect logic)
+// Define which routes to run the proxy on (only for login redirect logic)
 export const config = {
   matcher: [
     /*

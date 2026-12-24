@@ -32,17 +32,6 @@ export default function AccountPage() {
   const [oauthAccounts, setOAuthAccounts] = useState<OAuthAccount[]>([])
   const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    if (status === 'unauthenticated') {
-      router.push('/login')
-      return
-    }
-
-    if (status === 'authenticated') {
-      fetchOAuthAccounts()
-    }
-  }, [status, router])
-
   const fetchOAuthAccounts = async () => {
     try {
       const response = await fetch('/api/user/oauth-accounts')
@@ -56,6 +45,17 @@ export default function AccountPage() {
       setLoading(false)
     }
   }
+
+  useEffect(() => {
+    if (status === 'unauthenticated') {
+      router.push('/login')
+      return
+    }
+
+    if (status === 'authenticated') {
+      fetchOAuthAccounts()
+    }
+  }, [status, router])
 
   if (status === 'loading' || loading) {
     return (

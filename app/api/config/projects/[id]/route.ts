@@ -5,10 +5,10 @@ import { ProjectModel } from '../../../../lib/models/project'
 // GET /api/config/projects/[id] - Get a specific project
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const projectId = parseInt(params.id)
+    const projectId = parseInt((await params).id)
     if (isNaN(projectId)) {
       return NextResponse.json(
         { success: false, error: 'Invalid project ID' },
@@ -49,7 +49,7 @@ export async function GET(
 // PUT /api/config/projects/[id] - Update a project
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getSession()
@@ -66,7 +66,7 @@ export async function PUT(
       )
     }
 
-    const projectId = parseInt(params.id)
+    const projectId = parseInt((await params).id)
     if (isNaN(projectId)) {
       return NextResponse.json(
         { success: false, error: 'Invalid project ID' },
@@ -120,7 +120,7 @@ export async function PUT(
 // DELETE /api/config/projects/[id] - Delete a project
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getSession()
@@ -137,7 +137,7 @@ export async function DELETE(
       )
     }
 
-    const projectId = parseInt(params.id)
+    const projectId = parseInt((await params).id)
     if (isNaN(projectId)) {
       return NextResponse.json(
         { success: false, error: 'Invalid project ID' },
