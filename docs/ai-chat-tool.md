@@ -24,7 +24,7 @@ The AI Chat tool provides a modern chat interface for interacting with multiple 
 
 ### Component Structure
 - **Location**: `app/tools/ai-chat/page.tsx`
-- **Framework**: Next.js 14 with React hooks
+- **Framework**: Next.js 16 with React hooks
 - **State Management**: Uses `useChat` hook from Vercel AI SDK
 - **Styling**: Tailwind CSS with dark mode support
 
