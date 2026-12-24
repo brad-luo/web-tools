@@ -1,10 +1,10 @@
-import { Adapter } from "next-auth/adapters";
+import type { Adapter, AdapterAccount, AdapterUser } from "next-auth/adapters";
 import { UserModel, OAuthAccountModel, User, OAuthAccount } from "./models/user";
 import { getProviderAvatarUrl } from "./user-utils";
 
 export function NeonDatabaseAdapter(): Adapter {
   return {
-    async createUser(user) {
+    async createUser(user: Omit<AdapterUser, "id">) {
       // First, check if a user with this email already exists
       const existingUser = await UserModel.findByEmail(user.email!);
       
@@ -117,7 +117,7 @@ export function NeonDatabaseAdapter(): Adapter {
       await UserModel.delete(parseInt(userId));
     },
 
-    async linkAccount(account) {
+    async linkAccount(account: AdapterAccount) {
       const user = await UserModel.findById(parseInt(account.userId));
       if (!user) {
         throw new Error("User not found");
@@ -175,7 +175,7 @@ export function NeonDatabaseAdapter(): Adapter {
       };
     },
 
-    async unlinkAccount({ providerAccountId, provider }) {
+    async unlinkAccount({ providerAccountId, provider }: Pick<AdapterAccount, "provider" | "providerAccountId">) {
       await OAuthAccountModel.delete(provider, providerAccountId);
     },
 

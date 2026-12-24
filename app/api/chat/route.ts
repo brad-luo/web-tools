@@ -5,6 +5,9 @@ import { streamText, convertToModelMessages } from 'ai'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '../../lib/auth-config'
 import { getDatabase } from '../../lib/db'
+import aiChatConfig from '../../../config/ai-chat.json'
+
+const allowedModels = aiChatConfig.models.map((m) => m.id)
 
 const openai = createOpenAI({
   apiKey: process.env.OPENAI_API_KEY || '',
@@ -21,7 +24,12 @@ export async function POST(req: Request) {
     return new Response('Unauthorized', { status: 401 })
   }
 
-  const { messages, model = 'claude-3-5-sonnet-20241022' } = await req.json()
+  const { messages, model = allowedModels[0] } = await req.json()
+
+  // Only serve models listed in config/ai-chat.json
+  if (!allowedModels.includes(model)) {
+    return new Response('Unknown model', { status: 400 })
+  }
 
   // Check daily message limit
   try {
@@ -56,22 +64,18 @@ export async function POST(req: Request) {
 
   // Choose the appropriate provider based on model
   let selectedModel
-  if (model.startsWith('gpt-') || model.startsWith('o1-')) {
-    selectedModel = openai(model)
-  } else if (model.startsWith('claude-')) {
+  if (model.startsWith('claude-')) {
     selectedModel = anthropic(model)
   } else if (model.startsWith('gemini-')) {
     selectedModel = google(model)
   } else {
-    // Default to OpenAI GPT-4o mini
-    selectedModel = openai('gpt-4o-mini')
+    selectedModel = openai(model)
   }
 
   const result = await streamText({
     model: selectedModel,
     messages: convertToModelMessages(messages),
-    maxOutputTokens: 4000,
-    temperature: 0.7,
+    maxOutputTokens: 8000,
   })
 
   return result.toTextStreamResponse()

@@ -187,7 +187,7 @@ export default function AIChat() {
       title="AI Chat"
       icon={MessageCircle}
       iconColor="bg-blue-500"
-      description="Chat with AI models including GPT-4 and Claude"
+      description="Chat with AI models including GPT, Claude and Gemini"
       maxWidth="4xl"
     >
       {/* Settings Panel */}
@@ -434,7 +434,7 @@ export default function AIChat() {
         <h3 className="text-lg font-medium text-blue-900 dark:text-blue-200 mb-3">AI Chat Features</h3>
         <div className="text-blue-800 dark:text-blue-200 text-sm space-y-2">
           <p>
-            <strong>Multiple AI Models:</strong> Choose between GPT-4, Claude, and other leading AI models.
+            <strong>Multiple AI Models:</strong> Choose between GPT, Claude, Gemini and other leading AI models.
           </p>
           <p>
             <strong>System Prompts:</strong> Use predefined prompts or create custom ones for specialized tasks.

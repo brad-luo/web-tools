@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getSession } from '../../../../lib/auth'
+import { getSession, isOwner } from '../../../../lib/auth'
 import { ProjectModel } from '../../../../lib/models/project'
 
 // GET /api/config/projects/[id] - Get a specific project
@@ -57,6 +57,12 @@ export async function PUT(
       return NextResponse.json(
         { success: false, error: 'Authentication required' },
         { status: 401 }
+      )
+    }
+    if (!isOwner(session.user.email)) {
+      return NextResponse.json(
+        { success: false, error: 'Not allowed' },
+        { status: 403 }
       )
     }
 
@@ -122,6 +128,12 @@ export async function DELETE(
       return NextResponse.json(
         { success: false, error: 'Authentication required' },
         { status: 401 }
+      )
+    }
+    if (!isOwner(session.user.email)) {
+      return NextResponse.json(
+        { success: false, error: 'Not allowed' },
+        { status: 403 }
       )
     }
 

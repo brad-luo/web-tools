@@ -11,7 +11,7 @@ The Projects feature adds a third category to the Web Tools application, allowin
 - **External Links**: All projects link to external URLs (GitHub, live demos, etc.)
 - **Featured Projects**: Projects can be marked as featured and will be highlighted
 - **Categories**: Projects support categorization for better organization
-- **Authentication**: Project management requires user authentication
+- **Authentication**: Only the site owner can create, update or delete projects (`OWNER_EMAILS`, comma-separated)
 
 ## Database Schema
 
@@ -61,7 +61,7 @@ Get all projects from database
 ```
 
 ### POST /api/config/projects
-Create a new project (requires authentication)
+Create a new project (site owner only)
 
 **Request Body:**
 ```json
@@ -80,10 +80,10 @@ Create a new project (requires authentication)
 Get a specific project by ID
 
 ### PUT /api/config/projects/[id]
-Update a project (requires authentication)
+Update a project (site owner only)
 
 ### DELETE /api/config/projects/[id]
-Delete a project (requires authentication)
+Delete a project (site owner only)
 
 ## Database Setup
 
