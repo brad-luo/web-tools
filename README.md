@@ -1,6 +1,6 @@
 # Web Tools - Configurable Online Tools Collection
 
-A modern, extensible collection of web development tools built with Next.js 14. Features a JSON-based configuration system, secure OAuth authentication, and responsive design. Perfect for developers who need reliable, fast tools with the flexibility to customize and extend functionality.
+A modern, extensible collection of web development tools built with Next.js 16. Features a JSON-based configuration system, secure OAuth authentication, and responsive design. Perfect for developers who need reliable, fast tools with the flexibility to customize and extend functionality.
 
 ## 🚀 Live Demo
 
@@ -75,7 +75,7 @@ This application uses **NextAuth.js** with OAuth providers for secure authentica
 
 ## 🏗️ Technology Stack
 
-- **Framework**: [Next.js 14](https://nextjs.org/) - React framework with App Router
+- **Framework**: [Next.js 16](https://nextjs.org/) - React framework with App Router
 - **Language**: [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript
 - **Authentication**: [NextAuth.js](https://next-auth.js.org/) - Secure authentication for Next.js
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
